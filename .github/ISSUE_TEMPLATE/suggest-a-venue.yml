@@ -1,0 +1,77 @@
+name: "➕ Suggest a venue"
+description: "Know a dog-friendly café, bar, or restaurant that isn't in the directory yet?"
+title: "[New venue] <venue name>"
+labels: ["new-venue"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for growing the directory. The more of these fields you can fill in, the faster it goes live — but even just a name and "they allow dogs" is a useful start.
+  - type: input
+    id: name
+    attributes:
+      label: Venue name
+      placeholder: "e.g. M60"
+    validations:
+      required: true
+  - type: input
+    id: address
+    attributes:
+      label: Address or area
+      placeholder: "e.g. Str. Mendeleev 2, Bucharest"
+    validations:
+      required: true
+  - type: dropdown
+    id: type
+    attributes:
+      label: Venue type
+      options:
+        - "Cafe"
+        - "Restaurant"
+        - "Bar"
+        - "Bakery"
+        - "Other"
+    validations:
+      required: false
+  - type: dropdown
+    id: indoor
+    attributes:
+      label: Indoor policy
+      options:
+        - "Inside allowed"
+        - "Terrace only"
+        - "Outdoor only"
+        - "Not sure"
+    validations:
+      required: false
+  - type: dropdown
+    id: size
+    attributes:
+      label: Max dog size accepted
+      options:
+        - "Any size"
+        - "Large"
+        - "Medium"
+        - "Small"
+        - "Not sure"
+    validations:
+      required: false
+  - type: dropdown
+    id: extras
+    attributes:
+      label: Anything else you know?
+      multiple: true
+      options:
+        - "Dogs allowed on furniture"
+        - "Water provided"
+        - "Leash required"
+    validations:
+      required: false
+  - type: textarea
+    id: notes
+    attributes:
+      label: House notes
+      description: "Anything the fields above miss."
+      placeholder: "e.g. Super welcoming, they keep treats at the bar. Terrace fills up fast on weekends."
+    validations:
+      required: false

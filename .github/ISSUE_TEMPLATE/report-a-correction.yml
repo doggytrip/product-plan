@@ -1,0 +1,60 @@
+name: "🐾 Report a correction"
+description: "A rule is wrong, a place has changed, or a venue closed. Help keep the directory true."
+title: "[Correction] <venue name>"
+labels: ["correction"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for keeping Doggy Trip accurate. **Freshness is the product** — one bad tip loses an owner for good, so corrections matter more than almost anything else here.
+  - type: input
+    id: venue
+    attributes:
+      label: Which venue?
+      placeholder: "e.g. Origo Coffee Shop, Bucharest"
+    validations:
+      required: true
+  - type: dropdown
+    id: what-changed
+    attributes:
+      label: What changed?
+      multiple: true
+      options:
+        - "Indoor policy (inside / terrace only / outdoor only)"
+        - "Max dog size accepted"
+        - "Dogs on furniture (allowed / not allowed)"
+        - "Water provided (yes / no)"
+        - "Leash required (yes / no)"
+        - "Venue no longer allows dogs"
+        - "Venue closed / moved"
+        - "Address, hours, or other details"
+        - "Something else"
+    validations:
+      required: true
+  - type: textarea
+    id: correct-info
+    attributes:
+      label: What's the correct information?
+      description: "Tell us what it should say now."
+      placeholder: "e.g. They now allow large dogs on the terrace, but not inside. No dogs on the seats."
+    validations:
+      required: true
+  - type: dropdown
+    id: how-know
+    attributes:
+      label: How do you know?
+      options:
+        - "I was there recently"
+        - "I called / messaged the venue"
+        - "I work at / own the venue"
+        - "Someone told me"
+    validations:
+      required: true
+  - type: input
+    id: when
+    attributes:
+      label: When did you confirm this?
+      description: "Roughly when — this feeds the 'last verified' date."
+      placeholder: "e.g. last week, August 2026"
+    validations:
+      required: false
