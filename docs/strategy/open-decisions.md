@@ -1,25 +1,29 @@
 # Open Decisions
 
-Decisions still to be made, with current thinking noted where it exists.
+Almost decided. I am still working on the scraper part/architecting the data base.
 
 ## Web or native?
 
 **Recommendation on the table:** web or PWA first. It is faster and cheaper and enough to test everything. Go native only if retention earns it.
 
-**Owner's position:** Claude recommended the non-native version; I do not believe this is a good idea, since the product needs to be handy. This is unresolved and should be settled before Phase 3 hardening.
+**Sasha's position:** Claude recommended the non-native version; I do not believe this is a good idea, since the product needs to be handy. This is unresolved and should be settled before Phase 3 hardening.
 
 ## Business or passion project?
 
-Decide the intended outcome up front, because it sets how much the monetization risk should shape everything else. A genuinely useful tool for the community may be a good enough outcome on its own — but that has to be a deliberate choice, not a default.
+This is a passion project with the intention of turning into a business. So far the only person working on this project will be Sasha who will treat it as:
 
+- a substitute for a job
+- a good way to learn how to build a project from the ground up
+- great pretext to learn Claude Design + Claude Code
+- cost 200$ for Claude subscription monthly
+- not sure yet what other unforeseen costs
+  
 ## Kill criteria
 
-The single most useful line to write and commit to:
+> "I stop if, in 6 months, I cannot get 50 owners to use it at least once a week."
 
-> "I stop if, by **[date]**, I cannot get **[number]** owners to **[action]**."
-
-To be filled in and committed during Phase 0.
+Might need refining in Phase 0 + 1 
 
 ## Co-founder
 
-Not yet. Validate first, then bring someone in for a known gap — most likely engineering — once the idea is real.
+Not yet. Validate first, then bring someone in for a known gap - most likely someone that has social skills and biz dev skills, maybe someone who already works in the dog business. 
