@@ -104,6 +104,10 @@ doggy-trip/
         └── legal-and-compliance.md
 ```
 
+## License
+
+Doggy Trip is **source-available but proprietary** — © 2026 Sasha Luca, all rights reserved. The repository is public so the community can follow along and help keep the data true, but the code and data are not open source and may not be reused commercially without permission. See [`LICENSE`](./LICENSE).
+
 ---
 
 _Built for dog owners in Bucharest, and the places that welcome them._

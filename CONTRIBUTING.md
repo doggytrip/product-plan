@@ -27,6 +27,10 @@ Doggy Trip is early — planning and prototype stage — so the codebase and its
 2. Keep changes focused and scoped to **v1** (see [`docs/product/features-and-scope.md`](docs/product/features-and-scope.md) for what is, and isn't, in v1).
 3. The "not in v1" list is a feature, not an oversight — please respect it.
 
+## A note on licensing
+
+Doggy Trip is source-available but **proprietary** (see [`LICENSE`](LICENSE)) — it's built with the intent to become a business. That doesn't change how you help: corrections, venue suggestions, and code contributions are all welcome. It does mean that by submitting a contribution, you agree it's licensed to the project owner to use in the product, including any future commercial version.
+
 ## The bigger picture
 
 If you want the context behind any of this — why freshness is treated as the core product, who Doggy Trip is for, and where it's headed — the full plan lives in [`docs/`](docs/). Start with the [README](README.md).
