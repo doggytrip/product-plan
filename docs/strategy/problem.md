@@ -6,9 +6,9 @@ The places exist. **Finding them is the problem.** Google Maps has no field, tag
 
 Owners who got tired of guessing build their own **private Google Maps lists**. That people do this at all is the clearest proof the need is real. It is also a poor solution:
 
-- **It's private** — so it only spreads person to person.
-- **It carries no house rules** — only "this place is on my list."
-- **It decays** — because nobody is responsible for keeping it current.
+- **It's private** - so it only spreads person to person.
+- **It carries no house rules** - only "this place is on my list."
+- **It decays** - because nobody is responsible for keeping it current.
 
 ## The piece nobody handles: house rules
 
@@ -25,4 +25,4 @@ A directory that does not carry these rules still leaves the owner making a phon
 
 > **Evidence of demand:** consistent, unprompted excitement whenever the list is mentioned, plus the same question recurring across Romanian dog-owner Facebook groups. This lowers the "will anyone want it" risk considerably.
 >
-> It does **not** yet prove people will switch from their group chat to a product — which is exactly what the prototype phase tests.
+> It does **not** yet prove people will switch from their group chat to a product - which is exactly what the prototype phase tests.
