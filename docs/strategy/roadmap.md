@@ -8,53 +8,53 @@ The live, trackable version of this roadmap is the set of **phase epics** in [Is
 
 ## Timeline view
 
-> ⚠️ **Dates are rough placeholders.** This plan is deliberately **gate-based, not date-based** — a phase ends when its gate is met, not on a calendar date. The dates below account for a planned **vacation (12–29 September 2026)** and exist only so the timeline can draw; replace them with your own once Phase 0 sets real targets. `◆` marks each phase gate.
+> ⚠️ **Dates mirror the GitHub Project board** (Sasha's working targets) and account for a planned **vacation (12–29 September 2026)** in Phase 1. They stay gate-based — a phase ends when its gate is met, not on the calendar. `◆` marks each phase gate.
 
 ```mermaid
 gantt
-    title Doggy Trip — Roadmap (rough estimates; gate-based)
+    title Doggy Trip — Roadmap (working targets; gate-based)
     dateFormat YYYY-MM-DD
     axisFormat %b %Y
     todayMarker off
 
     section Phase 0 · Sharpen the bet
-    Thesis + target user            :p0a, 2026-08-11, 10d
-    Metrics + kill criteria         :p0b, after p0a, 7d
-    Competitive analysis + position :p0c, 2026-08-11, 14d
-    Name / domain / trademark       :p0d, 2026-08-18, 7d
-    Gate — the bet is sharp         :milestone, m0, 2026-08-31, 0d
+    Thesis + target user            :p0a, 2026-08-12, 4d
+    Competitive analysis + position :p0c, 2026-08-12, 7d
+    Name / domain / trademark       :p0d, 2026-08-15, 4d
+    Metrics + kill criteria         :p0b, 2026-08-17, 4d
+    Gate — the bet is sharp         :milestone, m0, 2026-08-21, 0d
 
     section Away
     Vacation (no work)              :active, vac, 2026-09-12, 2026-09-29
 
     section Phase 1 · Prototype + demand test
-    Google Maps scraper (seed 175)  :p1a, 2026-09-01, 11d
-    User flows + design system      :p1b, 2026-09-01, 11d
-    Build the MVP                    :p1c, 2026-09-30, 40d
-    Owner + venue interviews        :p1d, 2026-09-30, 28d
-    Embed in / build community      :p1e, 2026-09-30, 45d
-    Ship as demand test             :p1f, 2026-11-15, 18d
-    Gate — real pull                :milestone, m1, 2026-12-03, 0d
+    Google Maps scraper (seed 175)  :p1a, 2026-08-22, 12d
+    User flows + design system      :p1b, 2026-08-25, 14d
+    Embed in / build community      :p1e, 2026-08-22, 69d
+    Build the MVP                    :p1c, 2026-09-30, 21d
+    Owner + venue interviews        :p1d, 2026-10-05, 18d
+    Ship as demand test             :p1f, 2026-10-22, 8d
+    Gate — real pull                :milestone, m1, 2026-10-30, 0d
 
     section Phase 2 · Data freshness
-    Re-verification queue           :p2a, 2026-12-04, 21d
-    Correction flow + confidence    :p2b, 2026-12-04, 21d
-    Settle legal footing            :p2c, 2026-12-04, 21d
-    Gate — freshness is a process   :milestone, m2, 2027-01-25, 0d
+    Re-verification queue           :p2a, 2026-10-31, 8d
+    Correction flow + confidence    :p2b, 2026-10-31, 11d
+    Settle legal footing            :p2c, 2026-11-05, 8d
+    Gate — freshness is a process   :milestone, m2, 2026-11-15, 0d
 
     section Phase 3 · Harden & launch
-    Tighten MVP; fix findings       :p3a, 2027-01-26, 28d
-    Decide web vs native            :p3b, 2027-01-26, 14d
-    Marketing + launch plan         :p3c, 2027-02-23, 14d
-    Public launch                   :p3d, 2027-03-19, 7d
-    Gate — used without prompting   :milestone, m3, 2027-03-26, 0d
+    Tighten MVP; fix findings       :p3a, 2026-11-16, 24d
+    Decide web vs native            :p3b, 2026-11-16, 12d
+    Marketing + launch plan         :p3c, 2026-12-10, 16d
+    Public launch                   :p3d, 2027-01-02, 6d
+    Gate — used without prompting   :milestone, m3, 2027-01-08, 0d
 
     section Phase 4 · Grow & monetize
-    Growth engine                   :p4a, 2027-03-27, 90d
-    Test monetization               :p4b, 2027-03-27, 90d
-    Integrations + co-founder       :p4c, 2027-03-27, 90d
-    Expansion / second city         :p4d, 2027-06-25, 32d
-    Gate — growth + revenue signal  :milestone, m4, 2027-07-27, 0d
+    Growth engine                   :p4a, 2027-01-11, 48d
+    Test monetization               :p4b, 2027-01-25, 34d
+    Integrations + co-founder       :p4c, 2027-02-01, 27d
+    Expansion / second city         :p4d, 2027-02-10, 18d
+    Gate — growth + revenue signal  :milestone, m4, 2027-02-28, 0d
 ```
 
 ---
