@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Doggy Trip — Roadmap</title>
+<meta name="description" content="A visual, phase-by-phase product roadmap for Doggy Trip — Bucharest's dog-friendly venue directory.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20100%20100'%3E%3Ctext%20y='.9em'%20font-size='90'%3E%F0%9F%90%BE%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<style>
+  :root{
+    color-scheme: light dark;
+    --bg:#eef1e9; --panel:#fbfcf8; --panel-2:#f4f6ee;
+    --ink:#212f28; --muted:#61736a;
+    --line:#dadecf; --line-2:#c5ccba;
+    --brand:#2e5a4b; --brand-ink:#22493b;
+    --today:#b5462f; --vac:#8b98a1;
+    --p0:#bf8419; --p1:#ba5233; --p2:#97455a; --p3:#2f6f66; --p4:#3c5687;
+    --shadow:0 1px 2px rgba(20,30,25,.06),0 8px 22px rgba(20,30,25,.07);
+    --radius:12px; --labelw:210px;
+    --fdisp:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,"Times New Roman",serif;
+    --fbody:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    --fmono:ui-monospace,"SF Mono","Cascadia Code",Menlo,Consolas,monospace;
+  }
+  @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+    --bg:#131b17; --panel:#1a2520; --panel-2:#212e27;
+    --ink:#e8efe7; --muted:#94a69b;
+    --line:#293730; --line-2:#39493f;
+    --brand:#63ab92; --brand-ink:#7cc4aa;
+    --today:#e4795e; --vac:#6f7f88;
+    --p0:#e3ad46; --p1:#df744e; --p2:#c86980; --p3:#54a999; --p4:#7d97cb;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 26px rgba(0,0,0,.3);
+  }}
+  :root[data-theme="dark"]{
+    --bg:#131b17; --panel:#1a2520; --panel-2:#212e27;
+    --ink:#e8efe7; --muted:#94a69b;
+    --line:#293730; --line-2:#39493f;
+    --brand:#63ab92; --brand-ink:#7cc4aa;
+    --today:#e4795e; --vac:#6f7f88;
+    --p0:#e3ad46; --p1:#df744e; --p2:#c86980; --p3:#54a999; --p4:#7d97cb;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 26px rgba(0,0,0,.3);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--fbody);line-height:1.55;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;}
+  .wrap{max-width:1140px;margin:0 auto;padding:clamp(22px,4vw,46px) clamp(16px,4vw,40px) 64px;}
+
+  /* Masthead */
+  .brandrow{display:flex;align-items:center;gap:.55rem;color:var(--brand);}
+  .brandrow svg{width:22px;height:22px;display:block}
+  .brandname{font:600 .82rem/1 var(--fbody);letter-spacing:.02em}
+  .eyebrow{font:600 .72rem/1 var(--fbody);letter-spacing:.19em;text-transform:uppercase;color:var(--muted);margin:1.4rem 0 .1rem}
+  h1.title{font-family:var(--fdisp);font-weight:600;font-size:clamp(2.1rem,5.4vw,3.15rem);line-height:1.02;letter-spacing:-.012em;margin:.35rem 0 .5rem;text-wrap:balance}
+  .title .amp{color:var(--brand);font-style:italic}
+  .thesis{max-width:62ch;color:var(--muted);font-size:1.06rem;margin:.2rem 0 1.4rem}
+  .chips{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+  .chip{display:inline-flex;align-items:center;gap:.45rem;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:.36rem .72rem;font-size:.82rem;color:var(--ink);box-shadow:var(--shadow)}
+  .chip b{font-variant-numeric:tabular-nums}
+  .chip .k{color:var(--muted)}
+  .chip.kill{border-color:color-mix(in srgb,var(--today) 45%,var(--line))}
+  .chip.kill .dot{width:.5rem;height:.5rem;border-radius:50%;background:var(--today)}
+  .toolbar{display:flex;justify-content:space-between;align-items:flex-end;gap:1rem;flex-wrap:wrap;margin-top:1.4rem}
+
+  .themebtn{appearance:none;cursor:pointer;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:.4rem .8rem;font:600 .78rem/1 var(--fbody);display:inline-flex;gap:.45rem;align-items:center;box-shadow:var(--shadow)}
+  .themebtn:hover{border-color:var(--line-2)}
+
+  /* Legend */
+  .legend{display:flex;flex-wrap:wrap;gap:.55rem 1.1rem;align-items:center;margin:0 0 .2rem;padding:.2rem 0}
+  .lg{display:inline-flex;align-items:center;gap:.45rem;font-size:.8rem;color:var(--muted)}
+  .sw{width:.85rem;height:.85rem;border-radius:4px}
+  .lg.gate .di{width:.7rem;height:.7rem;transform:rotate(45deg);background:var(--ink);border-radius:2px}
+  .lg.vac .bar{width:1.5rem;height:.7rem;border-radius:3px;background:repeating-linear-gradient(-45deg,color-mix(in srgb,var(--vac) 26%,transparent),color-mix(in srgb,var(--vac) 26%,transparent) 4px,transparent 4px,transparent 8px);border:1px solid color-mix(in srgb,var(--vac) 50%,transparent)}
+  .lg.today .ln{width:2px;height:.95rem;background:var(--today);border-radius:2px}
+
+  /* Gantt */
+  .ganttscroll{margin-top:1.1rem;overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);box-shadow:var(--shadow)}
+  .gantt{min-width:940px;position:relative;padding:0}
+  .row{display:grid;grid-template-columns:var(--labelw) 1fr;align-items:stretch}
+  .months{border-bottom:1px solid var(--line);position:relative;background:var(--panel-2);border-radius:var(--radius) var(--radius) 0 0}
+  .months .lab{display:flex;align-items:center;padding:.5rem .9rem;font:600 .7rem/1 var(--fbody);letter-spacing:.13em;text-transform:uppercase;color:var(--muted);border-right:1px solid var(--line)}
+  .months .plot{position:relative;height:34px}
+  .mtick{position:absolute;top:0;bottom:0;transform:translateX(-.5px)}
+  .mtick i{position:absolute;left:0;top:0;bottom:0;width:1px;background:var(--line)}
+  .mtick span{position:absolute;left:6px;top:50%;transform:translateY(-50%);font:600 .72rem/1 var(--fmono);color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+  .mtick.yr span{color:var(--ink)}
+
+  .rows{position:relative}
+  .overlay{position:absolute;left:var(--labelw);right:0;top:0;bottom:0;pointer-events:none;z-index:0}
+  .gl{position:absolute;top:0;bottom:0;width:1px;background:var(--line);opacity:.7}
+  .vacband{position:absolute;top:0;bottom:0;background:repeating-linear-gradient(-45deg,color-mix(in srgb,var(--vac) 15%,transparent),color-mix(in srgb,var(--vac) 15%,transparent) 5px,transparent 5px,transparent 10px);border-left:1px dashed color-mix(in srgb,var(--vac) 60%,transparent);border-right:1px dashed color-mix(in srgb,var(--vac) 60%,transparent)}
+  .vacband b{position:absolute;top:4px;left:50%;transform:translateX(-50%);font:600 .62rem/1 var(--fbody);letter-spacing:.08em;text-transform:uppercase;color:color-mix(in srgb,var(--vac) 92%,var(--ink));white-space:nowrap;background:var(--panel);padding:2px 5px;border-radius:4px;border:1px solid var(--line)}
+  .todayline{position:absolute;top:0;bottom:0;width:2px;background:var(--today);z-index:2}
+  .todayline b{position:absolute;top:2px;left:5px;font:600 .6rem/1 var(--fbody);letter-spacing:.09em;text-transform:uppercase;color:#fff;background:var(--today);padding:2px 5px;border-radius:4px;white-space:nowrap}
+
+  .phase{position:relative;z-index:1;border-top:1px solid var(--line)}
+  .phase:first-of-type{border-top:0}
+  .phhead{grid-template-columns:var(--labelw) 1fr}
+  .phhead .lab{padding:.7rem .9rem .55rem;border-right:1px solid var(--line)}
+  .phnum{font:600 .64rem/1 var(--fbody);letter-spacing:.15em;text-transform:uppercase;color:var(--pc)}
+  .phname{font-family:var(--fdisp);font-size:1.12rem;font-weight:600;letter-spacing:-.01em;margin-top:.15rem;color:var(--ink)}
+  .phhead .plot{position:relative;display:flex;align-items:center;min-height:46px}
+  .phspan{position:absolute;height:7px;border-radius:6px;background:color-mix(in srgb,var(--pc) 55%,transparent)}
+  .gate{position:absolute;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:3px}
+  .gate .di{width:13px;height:13px;transform:rotate(45deg);background:var(--pc);border:1.5px solid color-mix(in srgb,var(--pc) 60%,var(--ink));border-radius:2px;box-shadow:var(--shadow)}
+  .gate .gt{font:600 .64rem/1.25 var(--fbody);color:var(--muted);white-space:nowrap;max-width:150px;text-align:center}
+
+  .items{position:relative;z-index:1;background:color-mix(in srgb,var(--pc) 6%,transparent);padding-bottom:.5rem}
+  .item{grid-template-columns:var(--labelw) 1fr;min-height:33px;align-items:center}
+  .item .lab{padding:.15rem .9rem .15rem 1.3rem;border-right:1px solid var(--line);display:flex;align-items:center;gap:.45rem;min-height:33px}
+  .item .lab .t{font-size:.83rem;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .item .lab .n{font:600 .68rem/1 var(--fmono);color:var(--muted);flex:none}
+  .item .plot{position:relative;min-height:33px}
+  a.bar{position:absolute;top:50%;transform:translateY(-50%);height:20px;border-radius:6px;background:color-mix(in srgb,var(--pc) 20%,var(--panel));border:1px solid var(--pc);display:flex;align-items:center;min-width:8px;text-decoration:none;transition:transform .12s ease,box-shadow .12s ease,filter .12s ease;cursor:pointer}
+  a.bar:hover,a.bar:focus-visible{transform:translateY(-50%) scale(1.02);box-shadow:0 3px 10px color-mix(in srgb,var(--pc) 35%,transparent);filter:saturate(1.08);outline:none}
+  a.bar:focus-visible{outline:2px solid var(--pc);outline-offset:2px}
+  a.bar .cap{position:absolute;left:calc(100% + 8px);white-space:nowrap;font-size:.74rem;color:var(--muted);pointer-events:none}
+  a.bar.long .cap{left:8px;color:color-mix(in srgb,var(--pc) 92%,var(--ink));font-weight:600}
+
+  /* Tooltip */
+  #tt{position:fixed;z-index:50;pointer-events:none;opacity:0;transform:translateY(3px);transition:opacity .1s ease;background:var(--ink);color:var(--bg);padding:.5rem .65rem;border-radius:8px;box-shadow:0 6px 22px rgba(0,0,0,.28);max-width:250px;font-size:.78rem;line-height:1.4}
+  #tt.on{opacity:1;transform:none}
+  #tt .tth{font-weight:600;margin-bottom:.15rem}
+  #tt .ttd{font-family:var(--fmono);font-size:.72rem;opacity:.85;font-variant-numeric:tabular-nums}
+  #tt .ttp{font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;margin-top:.25rem;opacity:.8}
+
+  footer.note{margin-top:1.4rem;color:var(--muted);font-size:.82rem;max-width:70ch}
+  footer.note a{color:var(--brand-ink);text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--brand) 40%,transparent)}
+  footer.note a:hover{border-color:var(--brand)}
+  .hint{display:none;margin-top:.6rem;font-size:.78rem;color:var(--muted)}
+  @media (max-width:720px){.hint{display:block}}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+<main class="wrap">
+  <header>
+    <div class="brandrow">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.5 13.5c-1.6 0-2.9 1.5-2.9 3.1 0 1.4 1 2.2 2.4 2.2.9 0 1.7-.4 3-1 .8-.4 1.4-.6 2-.6s1.2.2 2 .6c1.3.6 2.1 1 3 1 1.4 0 2.4-.8 2.4-2.2 0-1.6-1.3-3.1-2.9-3.1-1 0-1.8.4-2.5.9-.6.4-1.2.7-2 .7s-1.4-.3-2-.7c-.7-.5-1.5-.9-2.5-.9Z" fill="currentColor"/><circle cx="6" cy="9.3" r="1.7" fill="currentColor"/><circle cx="10.2" cy="7.2" r="1.7" fill="currentColor"/><circle cx="13.8" cy="7.2" r="1.7" fill="currentColor"/><circle cx="18" cy="9.3" r="1.7" fill="currentColor"/></svg>
+      <span class="brandname">Doggy&nbsp;Trip</span>
+    </div>
+
+    <p class="eyebrow">Product roadmap · Bucharest</p>
+    <h1 class="title">The trip <span class="amp">from</span> a list <span class="amp">to</span> a habit</h1>
+    <p class="thesis">Five phases to turn a hand-made list of 175 dog-friendly places into the default answer to <em>“where can I go with my dog?”</em> — built gate by gate, not by the calendar.</p>
+
+    <div class="toolbar">
+      <div class="chips">
+        <span class="chip"><b>5</b>&nbsp;<span class="k">phases</span></span>
+        <span class="chip"><b>27</b>&nbsp;<span class="k">deliverables</span></span>
+        <span class="chip"><span class="k">Aug&nbsp;2026&nbsp;→&nbsp;Feb&nbsp;2027</span></span>
+        <span class="chip kill"><span class="dot"></span><span class="k">Kill&nbsp;line:</span>&nbsp;<b>50</b>&nbsp;<span class="k">weekly&nbsp;users&nbsp;in&nbsp;6&nbsp;mo</span></span>
+      </div>
+      <button class="themebtn" id="themebtn" type="button" aria-label="Toggle colour theme">◑ Theme</button>
+    </div>
+  </header>
+
+  <section class="legend" id="legend" aria-label="Legend"></section>
+
+  <div class="ganttscroll">
+    <div class="gantt" id="gantt"></div>
+  </div>
+
+  <p class="hint">↔ Scroll the timeline sideways to see the whole trip.</p>
+
+  <footer class="note">
+    Dates are <strong>working targets, not commitments</strong> — each phase ends when its gate is met, not on a set day. Bars link to the tracking issues on <a href="https://github.com/sashatanase/Doggy-Trip/issues" target="_blank" rel="noopener">GitHub</a>. The shaded band is a planned vacation (12–29 Sep 2026).
+  </footer>
+</main>
+
+<div id="tt" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+  var REPO="https://github.com/sashatanase/Doggy-Trip/issues/";
+  var START=new Date("2026-08-08T00:00:00"), END=new Date("2027-03-03T00:00:00");
+  var SPAN=END-START;
+  function d(s){return new Date(s+"T00:00:00");}
+  function pct(dt){return ((d(dt)-START)/SPAN)*100;}
+  var MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  function fmt(s){var x=d(s);return x.getDate()+" "+MON[x.getMonth()];}
+  function fmtY(s){var x=d(s);return x.getDate()+" "+MON[x.getMonth()]+" "+x.getFullYear();}
+
+  var PH=[
+    {id:1,n:"Phase 0",name:"Sharpen the bet",c:"--p0",gate:"The bet is sharp",s:"2026-08-12",e:"2026-08-21",items:[
+      {n:6,t:"Thesis + target user",s:"2026-08-12",e:"2026-08-15"},
+      {n:9,t:"Competitive analysis",s:"2026-08-12",e:"2026-08-18"},
+      {n:10,t:"Positioning & landscape",s:"2026-08-15",e:"2026-08-19"},
+      {n:11,t:"Name / domain / trademark",s:"2026-08-15",e:"2026-08-18"},
+      {n:7,t:"Success metrics + targets",s:"2026-08-17",e:"2026-08-20"},
+      {n:8,t:"Kill criteria",s:"2026-08-19",e:"2026-08-21"}
+    ]},
+    {id:2,n:"Phase 1",name:"Prototype + demand test",c:"--p1",gate:"Real pull",s:"2026-08-22",e:"2026-10-30",items:[
+      {n:12,t:"Google Maps scraper (seed 175)",s:"2026-08-22",e:"2026-09-03"},
+      {n:13,t:"Design core user flows",s:"2026-08-25",e:"2026-09-08"},
+      {n:14,t:"Create design system",s:"2026-09-01",e:"2026-09-11"},
+      {n:18,t:"Embed in / build community",s:"2026-08-22",e:"2026-10-30"},
+      {n:15,t:"Build the MVP",s:"2026-09-30",e:"2026-10-21"},
+      {n:16,t:"Talk to dog owners (8–12)",s:"2026-10-05",e:"2026-10-20"},
+      {n:17,t:"Talk to venue owners (5–8)",s:"2026-10-08",e:"2026-10-22"},
+      {n:19,t:"Ship as demand test",s:"2026-10-22",e:"2026-10-30"}
+    ]},
+    {id:3,n:"Phase 2",name:"Data freshness system",c:"--p2",gate:"Freshness is a process",s:"2026-10-31",e:"2026-11-15",items:[
+      {n:20,t:"Re-verification queue",s:"2026-10-31",e:"2026-11-08"},
+      {n:21,t:"Correction flow",s:"2026-10-31",e:"2026-11-11"},
+      {n:22,t:"Confidence signal",s:"2026-11-05",e:"2026-11-13"},
+      {n:23,t:"Settle legal footing",s:"2026-11-05",e:"2026-11-13"}
+    ]},
+    {id:4,n:"Phase 3",name:"Harden & launch",c:"--p3",gate:"Used without prompting",s:"2026-11-16",e:"2027-01-08",items:[
+      {n:24,t:"Tighten MVP; fix findings",s:"2026-11-16",e:"2026-12-10"},
+      {n:25,t:"Decide web vs native",s:"2026-11-16",e:"2026-11-28"},
+      {n:26,t:"Marketing + launch plan",s:"2026-12-10",e:"2026-12-26"},
+      {n:27,t:"Public launch",s:"2027-01-02",e:"2027-01-08"}
+    ]},
+    {id:5,n:"Phase 4",name:"Grow & test monetization",c:"--p4",gate:"Growth + revenue signal",s:"2027-01-11",e:"2027-02-28",items:[
+      {n:28,t:"Growth engine",s:"2027-01-11",e:"2027-02-28"},
+      {n:29,t:"Test monetization",s:"2027-01-25",e:"2027-02-28"},
+      {n:30,t:"Integrations & collaborators",s:"2027-02-01",e:"2027-02-28"},
+      {n:31,t:"Find a co-founder",s:"2027-02-01",e:"2027-02-20"},
+      {n:32,t:"Plan expansion / 2nd city",s:"2027-02-10",e:"2027-02-28"}
+    ]}
+  ];
+  var VAC={s:"2026-09-12",e:"2026-09-29"};
+
+  function E(tag,cls){var x=document.createElement(tag);if(cls)x.className=cls;return x;}
+
+  /* Legend */
+  var lg=document.getElementById("legend");
+  PH.forEach(function(p){
+    var s=E("span","lg");
+    var sw=E("span","sw");sw.style.background="var("+p.c+")";
+    s.appendChild(sw);
+    s.appendChild(document.createTextNode(p.n+" · "+p.name));
+    lg.appendChild(s);
+  });
+  ["gate|◆ Gate","vac|Vacation","today|Today"].forEach(function(v){
+    var parts=v.split("|"),k=parts[0];
+    var s=E("span","lg "+k);
+    if(k==="gate"){s.appendChild(E("span","di"));}
+    else if(k==="vac"){s.appendChild(E("span","bar"));}
+    else{s.appendChild(E("span","ln"));}
+    s.appendChild(document.createTextNode(" "+parts[1].replace("◆ ","")));
+    lg.appendChild(s);
+  });
+
+  var g=document.getElementById("gantt");
+
+  /* Month axis */
+  var months=E("div","row months");
+  var mlab=E("div","lab");mlab.textContent="2026 — 2027";
+  var mplot=E("div","plot");
+  var cur=new Date(START.getFullYear(),START.getMonth()+1,1);
+  while(cur<END){
+    var iso=cur.getFullYear()+"-"+String(cur.getMonth()+1).padStart(2,"0")+"-01";
+    var t=E("div","mtick"+(cur.getMonth()===0?" yr":""));
+    t.style.left=pct(iso)+"%";
+    t.appendChild(E("i"));
+    var sp=E("span");sp.textContent=MON[cur.getMonth()]+(cur.getMonth()===0?" ’27":"");
+    t.appendChild(sp);
+    mplot.appendChild(t);
+    cur=new Date(cur.getFullYear(),cur.getMonth()+1,1);
+  }
+  months.appendChild(mlab);months.appendChild(mplot);
+  g.appendChild(months);
+
+  /* Rows region + overlay */
+  var rows=E("div","rows");
+  var ov=E("div","overlay");
+  cur=new Date(START.getFullYear(),START.getMonth()+1,1);
+  while(cur<END){
+    var iso2=cur.getFullYear()+"-"+String(cur.getMonth()+1).padStart(2,"0")+"-01";
+    var gl=E("div","gl");gl.style.left=pct(iso2)+"%";ov.appendChild(gl);
+    cur=new Date(cur.getFullYear(),cur.getMonth()+1,1);
+  }
+  var vb=E("div","vacband");
+  vb.style.left=pct(VAC.s)+"%";vb.style.width=(pct(VAC.e)-pct(VAC.s))+"%";
+  var vbl=E("b");vbl.textContent="Vacation";vb.appendChild(vbl);
+  ov.appendChild(vb);
+  var now=new Date();
+  if(now>=START&&now<=END){
+    var tl=E("div","todayline");tl.style.left=((now-START)/SPAN*100)+"%";
+    var tlb=E("b");tlb.textContent="Today";tl.appendChild(tlb);
+    ov.appendChild(tl);
+  }
+  rows.appendChild(ov);
+
+  var tt=document.getElementById("tt");
+  function showTT(ev,it,pname){
+    tt.innerHTML="";
+    var h=E("div","tth");h.textContent="#"+it.n+" · "+it.t;
+    var dd=E("div","ttd");dd.textContent=fmt(it.s)+" – "+fmtY(it.e);
+    var pp=E("div","ttp");pp.textContent=pname;
+    tt.appendChild(h);tt.appendChild(dd);tt.appendChild(pp);
+    tt.classList.add("on");moveTT(ev);
+  }
+  function moveTT(ev){
+    var x=ev.clientX,y=ev.clientY,w=tt.offsetWidth,h=tt.offsetHeight;
+    var lx=x+14;if(lx+w>window.innerWidth-8)lx=x-w-14;
+    var ly=y+16;if(ly+h>window.innerHeight-8)ly=y-h-12;
+    tt.style.left=lx+"px";tt.style.top=ly+"px";
+  }
+  function hideTT(){tt.classList.remove("on");}
+
+  PH.forEach(function(p){
+    var block=E("div","phase");
+    block.style.setProperty("--pc","var("+p.c+")");
+
+    var head=E("div","row phhead");
+    var hlab=E("div","lab");
+    var num=E("div","phnum");num.textContent=p.n;
+    var nm=E("div","phname");nm.textContent=p.name;
+    hlab.appendChild(num);hlab.appendChild(nm);
+    var hplot=E("div","plot");
+    var span=E("div","phspan");
+    span.style.left=pct(p.s)+"%";span.style.width=(pct(p.e)-pct(p.s))+"%";
+    hplot.appendChild(span);
+    var gate=E("div","gate");gate.style.left=pct(p.e)+"%";
+    gate.appendChild(E("div","di"));
+    var gt=E("div","gt");gt.textContent="◆ "+p.gate;gate.appendChild(gt);
+    hplot.appendChild(gate);
+    head.appendChild(hlab);head.appendChild(hplot);
+    block.appendChild(head);
+
+    var items=E("div","items");
+    p.items.forEach(function(it){
+      var r=E("div","row item");
+      var lab=E("div","lab");
+      var tsp=E("span","t");tsp.textContent=it.t;
+      var nsp=E("span","n");nsp.textContent="#"+it.n;
+      lab.appendChild(tsp);lab.appendChild(nsp);
+      var plot=E("div","plot");
+      var a=document.createElement("a");a.className="bar";
+      a.href=REPO+it.n;a.target="_blank";a.rel="noopener";
+      a.setAttribute("aria-label",it.t+", "+fmt(it.s)+" to "+fmtY(it.e)+", "+p.n);
+      var L=pct(it.s),W=pct(it.e)-pct(it.s);
+      a.style.left=L+"%";a.style.width=Math.max(W,1.1)+"%";
+      var cap=E("span","cap");cap.textContent=it.t;
+      if(W>17){a.classList.add("long");}
+      a.appendChild(cap);
+      a.addEventListener("mouseenter",function(e){showTT(e,it,p.n+" · "+p.name);});
+      a.addEventListener("mousemove",moveTT);
+      a.addEventListener("mouseleave",hideTT);
+      a.addEventListener("focus",function(e){var rect=a.getBoundingClientRect();showTT({clientX:rect.left+rect.width/2,clientY:rect.top},it,p.n+" · "+p.name);});
+      a.addEventListener("blur",hideTT);
+      plot.appendChild(a);
+      r.appendChild(lab);r.appendChild(plot);
+      items.appendChild(r);
+    });
+    block.appendChild(items);
+    rows.appendChild(block);
+  });
+  g.appendChild(rows);
+
+  /* Theme toggle */
+  var tb=document.getElementById("themebtn");
+  tb.addEventListener("click",function(){
+    var el=document.documentElement;
+    var cur=el.getAttribute("data-theme");
+    var next;
+    if(cur==="dark")next="light";
+    else if(cur==="light")next="dark";
+    else{var dark=window.matchMedia&&window.matchMedia("(prefers-color-scheme:dark)").matches;next=dark?"light":"dark";}
+    el.setAttribute("data-theme",next);
+  });
+})();
+</script>
+</body>
+</html>
