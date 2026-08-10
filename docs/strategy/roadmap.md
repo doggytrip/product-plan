@@ -8,7 +8,7 @@ The live, trackable version of this roadmap is the set of **phase epics** in [Is
 
 ## Timeline view
 
-> ⚠️ **Dates are rough placeholders.** This plan is deliberately **gate-based, not date-based** — a phase ends when its gate is met, not on a calendar date. The dates below exist only so the timeline can draw; replace them with your own once Phase 0 sets real targets. `◆` marks each phase gate.
+> ⚠️ **Dates are rough placeholders.** This plan is deliberately **gate-based, not date-based** — a phase ends when its gate is met, not on a calendar date. The dates below account for a planned **vacation (12–29 September 2026)** and exist only so the timeline can draw; replace them with your own once Phase 0 sets real targets. `◆` marks each phase gate.
 
 ```mermaid
 gantt
@@ -22,36 +22,39 @@ gantt
     Metrics + kill criteria         :p0b, after p0a, 7d
     Competitive analysis + position :p0c, 2026-08-11, 14d
     Name / domain / trademark       :p0d, 2026-08-18, 7d
-    Gate — the bet is sharp         :milestone, m0, after p0b, 0d
+    Gate — the bet is sharp         :milestone, m0, 2026-08-31, 0d
+
+    section Away
+    Vacation (no work)              :active, vac, 2026-09-12, 2026-09-29
 
     section Phase 1 · Prototype + demand test
-    Google Maps scraper (seed 175)  :p1a, after m0, 14d
-    User flows + design system      :p1b, after m0, 21d
-    Build the MVP                    :p1c, after p1b, 35d
-    Owner + venue interviews        :p1d, after p1a, 28d
-    Embed in / build community      :p1e, after m0, 60d
-    Ship as demand test             :p1f, after p1c, 14d
-    Gate — real pull                :milestone, m1, after p1f, 0d
+    Google Maps scraper (seed 175)  :p1a, 2026-09-01, 11d
+    User flows + design system      :p1b, 2026-09-01, 11d
+    Build the MVP                    :p1c, 2026-09-30, 40d
+    Owner + venue interviews        :p1d, 2026-09-30, 28d
+    Embed in / build community      :p1e, 2026-09-30, 45d
+    Ship as demand test             :p1f, 2026-11-15, 18d
+    Gate — real pull                :milestone, m1, 2026-12-03, 0d
 
     section Phase 2 · Data freshness
-    Re-verification queue           :p2a, after m1, 21d
-    Correction flow + confidence    :p2b, after m1, 21d
-    Settle legal footing            :p2c, after m1, 21d
-    Gate — freshness is a process   :milestone, m2, after p2b, 0d
+    Re-verification queue           :p2a, 2026-12-04, 21d
+    Correction flow + confidence    :p2b, 2026-12-04, 21d
+    Settle legal footing            :p2c, 2026-12-04, 21d
+    Gate — freshness is a process   :milestone, m2, 2027-01-25, 0d
 
     section Phase 3 · Harden & launch
-    Tighten MVP; fix findings       :p3a, after m2, 28d
-    Decide web vs native            :p3b, after m2, 14d
-    Marketing + launch plan         :p3c, after p3a, 14d
-    Public launch                   :p3d, after p3c, 7d
-    Gate — used without prompting   :milestone, m3, after p3d, 0d
+    Tighten MVP; fix findings       :p3a, 2027-01-26, 28d
+    Decide web vs native            :p3b, 2027-01-26, 14d
+    Marketing + launch plan         :p3c, 2027-02-23, 14d
+    Public launch                   :p3d, 2027-03-19, 7d
+    Gate — used without prompting   :milestone, m3, 2027-03-26, 0d
 
     section Phase 4 · Grow & monetize
-    Growth engine                   :p4a, after m3, 90d
-    Test monetization               :p4b, after m3, 90d
-    Integrations + co-founder       :p4c, after m3, 90d
-    Expansion / second city         :p4d, after p4a, 60d
-    Gate — growth + revenue signal  :milestone, m4, after p4b, 0d
+    Growth engine                   :p4a, 2027-03-27, 90d
+    Test monetization               :p4b, 2027-03-27, 90d
+    Integrations + co-founder       :p4c, 2027-03-27, 90d
+    Expansion / second city         :p4d, 2027-06-25, 32d
+    Gate — growth + revenue signal  :milestone, m4, 2027-07-27, 0d
 ```
 
 ---
