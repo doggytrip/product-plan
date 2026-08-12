@@ -4,8 +4,8 @@
 
 Starting in Bucharest, seeded from a hand-collected list of **175 places** that is already more complete than anything public today.
 
-> **Status:** 🟡 Planning · prototype in progress
-> **Owner:** Sasha Luca · **Version:** 1.0 · **Scope:** Bucharest first
+> **Status:** 🟡 Phase 0 · validating and discovering (before any build)
+> **Owner:** Sasha Luca · **Plan:** two-phase, validate-first · **Scope:** Bucharest first
 
 ---
 
@@ -28,6 +28,8 @@ Doggy Trip turns that workaround into a public, filterable, up-to-date directory
 
 ## Version 1 scope
 
+> This is the **hypothesis** for what v1 could be — the interviews in Phase 0 get to reorder, trim, or overrule it before anything is built. The Phase 1 prototype is deliberately smaller still: two flows, 30 hand-picked places, a flat file. See the [build spec](./docs/product/build-spec.md).
+
 - Map and list of dog-friendly places, seeded from the 175-place Bucharest list.
 - Filters: dog size accepted, indoor / terrace only, dogs on furniture, water provided.
 - Venue detail page: rules, location, hours, and a "last verified" date.
@@ -38,45 +40,34 @@ Reservations, accounts, reviews, photos, and additional cities are deliberately 
 
 ## The hard part: freshness
 
-A scrape fills the directory once — it doesn't keep it true. A dog-friendly directory that is often wrong is worse than none, because one bad tip (owner shows up, dog is refused) loses that user for good. **Freshness is the product, not a feature.** See [`docs/product/data-model.md`](./docs/product/data-model.md).
+A scrape fills the directory once — it doesn't keep it true. A dog-friendly directory that is often wrong is worse than none, because one bad tip (owner shows up, dog is refused) loses that user for good. **Freshness is the product, not a feature.** In Phase 0 it's an interview question; in the Phase 1 prototype it's a *fake* element you test for trust — the real system is [parked](./docs/parked/data-model.md) until there are users whose trust you can lose.
 
 ## Current status
 
-Doggy Trip is in the **planning and prototype** stage. There is no application code in this repository yet — it currently holds the product plan and supporting documentation. Application code will land as the prototype takes shape.
+Doggy Trip is in **Phase 0 — validate and discover.** The plan is now a **two-phase, validate-first** one: three weeks of talking to owners before any code, then a deliberately tiny prototype, then a Continue / Stop / Park decision. The old five-phase roadmap has been retired; its earlier work is preserved under [`docs/parked/`](./docs/parked). There is no application code in this repository yet.
 
 ## Documentation
 
-The full product plan lives under [`docs/`](./docs), organized into four areas:
+The plan lives under [`docs/`](./docs), in three areas: **research** (the plan and the discovery work), **product** (what gets built), and **parked** (deferred until Phase 1 says it's needed).
 
-### 🎯 Strategy
+### 🔬 Research
 | Doc | What's inside |
 |---|---|
-| [Vision & goals](./docs/strategy/vision-and-goals.md) | The vision, first-year goals, and explicit non-goals |
-| [The problem](./docs/strategy/problem.md) | Why finding dog-friendly places is broken today, and the evidence of demand |
-| [Roadmap](./docs/strategy/roadmap.md) | The phased plan and the gate that ends each phase |
-| [Open decisions](./docs/strategy/open-decisions.md) | Web vs. native, business vs. passion project, kill criteria, co-founder |
+| [The plan](./docs/research/plan.md) | The two-phase, validate-first plan and the gate that ends each phase |
+| [Competitive teardown](./docs/research/competitive.md) | The alternatives and the non-product substitutes that are the real competition |
+| [Interviews](./docs/research/interviews.md) | Screener, interview guide, prototype test tasks, and synthesis |
+| [Findings](./docs/research/findings.md) | The Phase 1 test write-up and the final decision |
 
 ### 📦 Product
 | Doc | What's inside |
 |---|---|
-| [Users & jobs to be done](./docs/product/users-and-jobs.md) | Who it's for and the jobs they hire it to do |
-| [Features & scope](./docs/product/features-and-scope.md) | What Doggy Trip is, v1 features, and what's deliberately deferred |
-| [Data model & freshness](./docs/product/data-model.md) | Venue fields and the strategy that keeps the data true over time |
-| [User flows](./docs/product/user-flows.md) | The core flows, from "find a place now" to "claim a venue" |
+| [Concept](./docs/product/concept.md) | Problem, users, flows, and the fields that decide the visit (hypotheses to test in Phase 0) |
+| [Build spec](./docs/product/build-spec.md) | Exactly what Claude Code builds in Phase 1 — two flows, 30 places, flat file |
 
-### 📣 Market
+### 📦 Parked
 | Doc | What's inside |
 |---|---|
-| [Competitive landscape](./docs/market/competitive-landscape.md) | How the alternatives stack up, and how to read the gap |
-| [Go-to-market & community](./docs/market/go-to-market.md) | The Facebook-group-first launch and community strategy |
-| [Monetization](./docs/market/monetization.md) | Why it's the weakest part, and the paths worth testing later |
-
-### ⚙️ Operations
-| Doc | What's inside |
-|---|---|
-| [Success metrics](./docs/operations/success-metrics.md) | The numbers to commit to before launch |
-| [Risks & mitigations](./docs/operations/risks.md) | What could kill it, and how each risk is handled |
-| [Legal & compliance](./docs/operations/legal-and-compliance.md) | Data source, GDPR, content ownership, and the name |
+| [`docs/parked/`](./docs/parked) | Legal, monetization, go-to-market, the freshness system, web-vs-native, and the superseded pre-discovery docs — each with a note on what unblocks it |
 
 ## Repository structure
 
@@ -84,24 +75,17 @@ The full product plan lives under [`docs/`](./docs), organized into four areas:
 doggy-trip/
 ├── README.md                  ← you are here
 └── docs/
-    ├── strategy/
-    │   ├── vision-and-goals.md
-    │   ├── problem.md
-    │   ├── roadmap.md
-    │   └── open-decisions.md
+    ├── research/
+    │   ├── plan.md            ← the two-phase plan
+    │   ├── competitive.md
+    │   ├── interviews.md      ← screener, guide, synthesis
+    │   └── findings.md
     ├── product/
-    │   ├── users-and-jobs.md
-    │   ├── features-and-scope.md
-    │   ├── data-model.md
-    │   └── user-flows.md
-    ├── market/
-    │   ├── competitive-landscape.md
-    │   ├── go-to-market.md
-    │   └── monetization.md
-    └── operations/
-        ├── success-metrics.md
-        ├── risks.md
-        └── legal-and-compliance.md
+    │   ├── concept.md         ← problem, users, flows, fields
+    │   └── build-spec.md      ← what Claude Code builds
+    ├── parked/                ← everything deferred until Phase 1 needs it
+    └── roadmap/
+        └── index.html         ← the visual timeline
 ```
 
 ## License

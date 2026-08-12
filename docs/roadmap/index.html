@@ -138,16 +138,16 @@
       <span class="brandname">Doggy&nbsp;Trip</span>
     </div>
 
-    <p class="eyebrow">Product roadmap · Bucharest</p>
-    <h1 class="title">The trip <span class="amp">from</span> a list <span class="amp">to</span> a habit</h1>
-    <p class="thesis">Five phases to turn a hand-made list of 175 dog-friendly places into the default answer to <em>“where can I go with my dog?”</em> — built gate by gate, not by the calendar.</p>
+    <p class="eyebrow">Research &amp; prototype plan · Bucharest</p>
+    <h1 class="title">Prove the need <span class="amp">before</span> the build</h1>
+    <p class="thesis">Two phases to find out whether Bucharest's dog owners actually need this — three weeks of talking to owners, then a deliberately tiny prototype — decided by a gate, not the calendar. Replaces the old five-phase roadmap.</p>
 
     <div class="toolbar">
       <div class="chips">
-        <span class="chip"><b>5</b>&nbsp;<span class="k">phases</span></span>
-        <span class="chip"><b>27</b>&nbsp;<span class="k">deliverables</span></span>
-        <span class="chip"><span class="k">Aug&nbsp;2026&nbsp;→&nbsp;Feb&nbsp;2027</span></span>
-        <span class="chip kill"><span class="dot"></span><span class="k">Kill&nbsp;line:</span>&nbsp;<b>50</b>&nbsp;<span class="k">weekly&nbsp;users&nbsp;in&nbsp;6&nbsp;mo</span></span>
+        <span class="chip"><b>2</b>&nbsp;<span class="k">phases</span></span>
+        <span class="chip"><b>7</b>&nbsp;<span class="k">weekly&nbsp;deliverables</span></span>
+        <span class="chip"><span class="k">12&nbsp;Aug&nbsp;→&nbsp;30&nbsp;Oct&nbsp;2026</span></span>
+        <span class="chip kill"><span class="dot"></span><span class="k">Stop&nbsp;line:</span>&nbsp;<span class="k">if&nbsp;the&nbsp;group&nbsp;already&nbsp;answers&nbsp;this,&nbsp;free</span></span>
       </div>
       <button class="themebtn" id="themebtn" type="button" aria-label="Toggle colour theme">◑ Theme</button>
     </div>
@@ -162,7 +162,7 @@
   <p class="hint">↔ Scroll the timeline sideways to see the whole trip.</p>
 
   <footer class="note">
-    Dates are <strong>working targets, not commitments</strong> — each phase ends when its gate is met, not on a set day. Bars link to the tracking issues on <a href="https://github.com/doggytrip/product-plan/issues" target="_blank" rel="noopener">GitHub</a>. The shaded band is a planned vacation (12–29 Sep 2026).
+    Dates are <strong>working targets, not commitments</strong> — each phase ends when its gate is met, not on a set day. Bars link to the two tracking epics on <a href="https://github.com/doggytrip/product-plan/issues" target="_blank" rel="noopener">GitHub</a>. The shaded band is a planned vacation (12–29 Sep 2026).
   </footer>
 </main>
 
@@ -172,7 +172,7 @@
 (function(){
   "use strict";
   var REPO="https://github.com/doggytrip/product-plan/issues/";
-  var START=new Date("2026-08-08T00:00:00"), END=new Date("2027-03-03T00:00:00");
+  var START=new Date("2026-08-08T00:00:00"), END=new Date("2026-11-05T00:00:00");
   var SPAN=END-START;
   function d(s){return new Date(s+"T00:00:00");}
   function pct(dt){return ((d(dt)-START)/SPAN)*100;}
@@ -181,42 +181,16 @@
   function fmtY(s){var x=d(s);return x.getDate()+" "+MON[x.getMonth()]+" "+x.getFullYear();}
 
   var PH=[
-    {id:1,n:"Phase 0",name:"Sharpen the bet",c:"--p0",gate:"The bet is sharp",s:"2026-08-12",e:"2026-08-21",items:[
-      {n:6,t:"Thesis + target user",s:"2026-08-12",e:"2026-08-15"},
-      {n:9,t:"Competitive analysis",s:"2026-08-12",e:"2026-08-18"},
-      {n:10,t:"Positioning & landscape",s:"2026-08-15",e:"2026-08-19"},
-      {n:11,t:"Name / domain / trademark",s:"2026-08-15",e:"2026-08-18"},
-      {n:7,t:"Success metrics + targets",s:"2026-08-17",e:"2026-08-20"},
-      {n:8,t:"Kill criteria",s:"2026-08-19",e:"2026-08-21"}
+    {id:1,n:"Phase 0",name:"Validate & discover",c:"--p0",gate:"You can write the five sentences",s:"2026-08-12",e:"2026-09-11",items:[
+      {n:1,t:"Wk 1 · Competitive teardown + recruiting",s:"2026-08-12",e:"2026-08-18"},
+      {n:1,t:"Wk 2 · 8 owner interviews",s:"2026-08-19",e:"2026-08-25"},
+      {n:1,t:"Wk 3 · Synthesis + 3 venue talks",s:"2026-08-26",e:"2026-09-01"},
+      {n:1,t:"Wk 4 · Scope the build",s:"2026-09-02",e:"2026-09-11"}
     ]},
-    {id:2,n:"Phase 1",name:"Prototype + demand test",c:"--p1",gate:"Real pull",s:"2026-08-22",e:"2026-10-30",items:[
-      {n:12,t:"Google Maps scraper (seed 175)",s:"2026-08-22",e:"2026-09-03"},
-      {n:13,t:"Design core user flows",s:"2026-08-25",e:"2026-09-08"},
-      {n:14,t:"Create design system",s:"2026-09-01",e:"2026-09-11"},
-      {n:18,t:"Embed in / build community",s:"2026-08-22",e:"2026-10-30"},
-      {n:15,t:"Build the MVP",s:"2026-09-30",e:"2026-10-21"},
-      {n:16,t:"Talk to dog owners (8–12)",s:"2026-10-05",e:"2026-10-20"},
-      {n:17,t:"Talk to venue owners (5–8)",s:"2026-10-08",e:"2026-10-22"},
-      {n:19,t:"Ship as demand test",s:"2026-10-22",e:"2026-10-30"}
-    ]},
-    {id:3,n:"Phase 2",name:"Data freshness system",c:"--p2",gate:"Freshness is a process",s:"2026-10-31",e:"2026-11-15",items:[
-      {n:20,t:"Re-verification queue",s:"2026-10-31",e:"2026-11-08"},
-      {n:21,t:"Correction flow",s:"2026-10-31",e:"2026-11-11"},
-      {n:22,t:"Confidence signal",s:"2026-11-05",e:"2026-11-13"},
-      {n:23,t:"Settle legal footing",s:"2026-11-05",e:"2026-11-13"}
-    ]},
-    {id:4,n:"Phase 3",name:"Harden & launch",c:"--p3",gate:"Used without prompting",s:"2026-11-16",e:"2027-01-08",items:[
-      {n:24,t:"Tighten MVP; fix findings",s:"2026-11-16",e:"2026-12-10"},
-      {n:25,t:"Decide web vs native",s:"2026-11-16",e:"2026-11-28"},
-      {n:26,t:"Marketing + launch plan",s:"2026-12-10",e:"2026-12-26"},
-      {n:27,t:"Public launch",s:"2027-01-02",e:"2027-01-08"}
-    ]},
-    {id:5,n:"Phase 4",name:"Grow & test monetization",c:"--p4",gate:"Growth + revenue signal",s:"2027-01-11",e:"2027-02-28",items:[
-      {n:28,t:"Growth engine",s:"2027-01-11",e:"2027-02-28"},
-      {n:29,t:"Test monetization",s:"2027-01-25",e:"2027-02-28"},
-      {n:30,t:"Integrations & collaborators",s:"2027-02-01",e:"2027-02-28"},
-      {n:31,t:"Find a co-founder",s:"2027-02-01",e:"2027-02-20"},
-      {n:32,t:"Plan expansion / 2nd city",s:"2027-02-10",e:"2027-02-28"}
+    {id:2,n:"Phase 1",name:"Build the prototype & test it",c:"--p1",gate:"Continue / Stop / Park — decided",s:"2026-09-30",e:"2026-10-30",items:[
+      {n:2,t:"Wk 5–6 · Build the prototype",s:"2026-09-30",e:"2026-10-12"},
+      {n:2,t:"Wk 7 · 6 moderated test sessions",s:"2026-10-13",e:"2026-10-19"},
+      {n:2,t:"Wk 8 · Fix, write up, decide",s:"2026-10-20",e:"2026-10-30"}
     ]}
   ];
   var VAC={s:"2026-09-12",e:"2026-09-29"};
