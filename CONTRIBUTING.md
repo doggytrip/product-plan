@@ -24,7 +24,7 @@ Doggy Trip carries the rules that actually decide whether you can go, so the mor
 Doggy Trip is early — planning and prototype stage — so the codebase and its conventions are still taking shape. Until they settle:
 
 1. Open an issue describing what you'd like to change before starting significant work, so we don't duplicate effort.
-2. Keep changes focused and scoped to **v1** (see [`docs/product/features-and-scope.md`](docs/product/features-and-scope.md) for what is, and isn't, in v1).
+2. Keep changes focused and scoped to the current [build spec](docs/product/build-spec.md) — two flows, 30 places, a flat file. The project is in a deliberately small [validate-first plan](docs/research/plan.md) right now.
 3. The "not in v1" list is a feature, not an oversight — please respect it.
 
 ## A note on licensing
